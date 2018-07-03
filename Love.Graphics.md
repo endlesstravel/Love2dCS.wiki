@@ -49,3 +49,66 @@ Draws a circle.
 ``` C#
 Graphics.Circle(DrawMode.Fill, 300, 300, 50, 100)
 ```
+
+### Love.Graphics.Discard(bool discardColor = true, bool discardStencil = true)
+
+Discards (trashes) the contents of the screen or active Canvas. This is a performance optimization function with niche use cases.
+
+If the active Canvas has just been changed and the "replace" BlendMode is about to be used to draw something which covers the entire screen, calling love.graphics.discard rather than calling love.graphics.clear or doing nothing may improve performance on mobile devices.
+
+On some desktop systems this function may do nothing.
+       
+> This function effectively replaces the contents of the screen or active Canvas with garbage. Most BlendModes, including the default "alpha" blend mode, blend what's drawn with the contents of the screen - which would cause unexpected glitches if this function is used inappropriately.
+
+``` C#
+Graphics.Discard()
+```
+### Love.Graphics.Draw(Drawable drawable, float x, float y, float angle = 0, float sx = 1, float sy = 1, float ox = 0, float oy = 0, float kx = 0, float ky = 0)
+
+Draws a Drawable object (an Image, Canvas, SpriteBatch, ParticleSystem, Mesh, Text object, or Video) on the screen with optional rotation, scaling and shearing.
+
+Objects are drawn relative to their local coordinate system. The origin is by default located at the top left corner of Image and Canvas. All scaling, shearing, and rotation arguments transform the object relative to that point. Also, the position of the origin can be specified on the screen coordinate system.
+
+It's possible to rotate an object about its center by offsetting the origin to the center. Angles must be given in radians for rotation. One can also use a negative scaling factor to flip about its centerline.
+
+Note that the offsets are applied before rotation, scaling, or shearing; scaling and shearing are applied before rotation.
+
+The right and bottom edges of the object are shifted at an angle defined by the shearing factors.
+
+``` C#
+class Program : Love.Scene
+{
+    Image hamster;
+
+    public override void Load()
+    {
+       hamster = Graphics.NewImage("hamster.png");
+    }
+
+    public override void Draw()
+    {
+        Graphics.Draw(hamster, 100, 100)
+    }
+
+    static void Main(string[] args)
+    {
+        Boot.Run(new Program());
+    }
+}
+```
+
+### Love.Graphics.Ellipse(DrawMode mode_type, float x, float y, float radiusX, float radiusY, int points = 10)
+
+Draws an ellipse.
+
+``` C#
+Graphics.Ellipse(DrawMode.Fill, 300, 300, 75, 50, 100) // Draw white ellipse with 100 segments.
+```
+
+### Love.Graphics.Line(params Float2[] coords)
+
+Draws lines between points.
+
+``` C#
+Graphics.Line(new Float2(200, 50), new Float2(400, 50), new Float2(500, 300), new Float2(100, 300), new Float2(200, 50));
+```
