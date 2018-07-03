@@ -34,10 +34,18 @@ Different types of arcs that can be drawn.
 
 ## Drawing
 
-### Love.Timer.GetAverageDelta()
+### Love.Graphics.Arc(DrawMode mode_type, ArcType arcmode_type, float x, float y, float radius, float angle1, float angle2)
 
-Returns the average delta time over the last second.
+Draws a filled or unfilled arc at position (x, y). The arc is drawn from angle1 to angle2 in radians. The segments parameter determines how many segments are used to draw the arc. The more segments, the smoother the edge.
 
 ``` C#
-float delta = Timer.GetAverageDelta()
+Graphics.Arc( DrawMode.Fill, 400, 300, 100, 0, 3.141592f )
+```
+
+### Love.Graphics.Circle(DrawMode mode_type, float x, float y, float radius, int points = 10)
+
+Draws a circle.
+
+``` C#
+Graphics.Circle(DrawMode.Fill, 300, 300, 50, 100)
 ```
