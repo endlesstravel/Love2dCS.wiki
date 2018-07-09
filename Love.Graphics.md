@@ -112,3 +112,66 @@ Draws lines between points.
 ``` C#
 Graphics.Line(new Float2(200, 50), new Float2(400, 50), new Float2(500, 300), new Float2(100, 300), new Float2(200, 50));
 ```
+
+### Love.Graphics.Points(params Float2[] coords)
+
+Draws one or more points.
+
+``` C#
+Graphics.Points(new Float2(200, 50), new Float2(400, 50), new Float2(500, 300), new Float2(100, 300), new Float2(200, 50));
+```
+
+### Love.Graphics.Polygon(DrawMode mode_type, params Float2[] coords)
+
+Draw a polygon.
+
+Following the mode argument, this function can accept multiple numeric arguments or a single table of numeric arguments. In either case the arguments are interpreted as alternating x and y coordinates of the polygon's vertices.
+
+> When in fill mode, the polygon must be convex and simple or rendering artifacts may occur. Love.Mathf.Triangulate and Love.Mathf.IsConvex can be used in 0.9.0+.
+
+``` C#
+// Triangle drawn using Love.Graphics.Polygon
+Graphics.Polygon(new Float2(100, 100), new Float2(200, 100), new Float2(150, 200)); 
+```
+
+### Love.Graphics.Present()
+
+Displays the results of drawing operations on the screen.
+
+This function is used when writing your own Boot.Run function. It presents all the results of your drawing operations on the screen. See the example in Boot.Run for a typical use of this function.
+
+### Love.Graphics.Print(ColoredString.ColoredStringItem[] coloredStr, float x, float y, float angle = 0, float sx = 1, float sy = 1, float ox = 0, float oy = 0, float kx = 0, float ky = 0)
+
+Draws formatted text, with word wrap and alignment.
+
+See additional notes in love.graphics.print.
+
+In version 0.9.2 and earlier, wrapping was implemented by breaking up words by spaces and putting them back together to make sure things fit nicely within the limit provided. However, due to the way this is done, extra spaces between words would end up missing when printed on the screen, and some lines could overflow past the provided wrap limit. In version 0.10.0 and newer this is no longer the case.
+
+In versions prior to 11.0, color and byte component values were within the range of 0 to 255 instead of 0 to 1.
+
+> Aligning does not work as one might expect! It doesn't align to the x/y coordinates given, but in a rectangle, where the limit is the width.
+
+> Text may appear blurry if it's rendered at non-integer pixel locations.
+
+### Love.Graphics.Printf(ColoredString.ColoredStringItem[] coloredStr, float x, float y, float wrap, Font.AlignMode align_type = Font.AlignMode.Left, float angle = 0, float sx = 1, float sy = 1, float ox = 0, float oy = 0, float kx = 0, float ky = 0)
+
+Same as Love.Graphics.Print, but it has two different `arguments` wrap and `align_type`
+
+align_type : 
+
+wrap : Wrap the line after this many horizontal pixels.
+
+### Love.Graphics.Rectangle(DrawMode mode_type, float x, float y, float w, float h)
+
+Draws a rectangle.
+
+``` C#
+// Draws a rectangle at 20,50 with a width of 60 and a height of 120
+Graphics.Rectangle(Graphics.DrawMode.Fill, 20, 50, 60, 120);
+```
+
+
+***
+
+**More information please reference [love.graphics wiki](https://love2d.org/wiki/love.graphics)**
