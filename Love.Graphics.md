@@ -170,6 +170,42 @@ Draws a rectangle.
 // Draws a rectangle at 20,50 with a width of 60 and a height of 120
 Graphics.Rectangle(Graphics.DrawMode.Fill, 20, 50, 60, 120);
 ```
+### Love.Graphics.Stencil(Action actionFunc, StencilAction stencilAction = StencilAction.Replace, int value = 1, bool keepValue = false)
+
+Draws geometry as a stencil.
+
+The geometry drawn by the supplied function sets invisible stencil values of pixels, instead of setting pixel colors. The stencil buffer (which contains those stencil values) can act like a mask / stencil - love.graphics.setStencilTest can be used afterward to determine how further rendering is affected by the stencil values in each pixel.
+
+Stencil values are integers within the range of [0, 255].
+
+> Starting with version 11.0, a stencil buffer must be set or requested in Love.Graphics.SetCanvas when using stencils with a Canvas. Love.Graphics.SetCanvas{canvas, stencil=true} is an easy way to use an automatically provided temporary stencil buffer in that case.
+
+``` C#
+void DrawStencil()
+        {
+            // draw a rectangle as a stencil. Each pixel touched by the rectangle will have its stencil value set to 1. The rest will be 0.
+            Graphics.Stencil(() =>
+            {
+                Graphics.Rectangle(Graphics.DrawMode.Fill,
+                    rectX - 150,
+                    rectY - 155, 
+                    350, 310);
+            }, Graphics.StencilAction.Replace, 1);
+            Graphics.SetStencilTest(Graphics.CompareMode.Greater, 0);
+
+            float r = 30;
+            for (float x = 0; x < 800f ; x += r * 2)
+            {
+                for (float y = 0; y < 600f; y += r * 2)
+                {
+                    Graphics.SetColor((int)x, (int)y, (int)((x + y)%255));
+                    Graphics.Circle(Graphics.DrawMode.Fill, x, y, r);
+                }
+            }
+
+            Graphics.SetStencilTest();
+        }
+```
 
 
 ***
