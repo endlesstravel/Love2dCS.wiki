@@ -1,6 +1,6 @@
 Welcome to the Love2dCS wiki!
 
-## Tutorial
+## Getting Started
 
 * [01. Install Love2dCS On Visual Stuido](https://github.com/endlesstravel/Love2dCS/wiki/01.-Install-Love2dCS-On-Visual-Stuido) : How to install the development environment
 
