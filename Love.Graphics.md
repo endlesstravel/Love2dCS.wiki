@@ -1,3 +1,13 @@
+----------- update 2019.3.18 recommend ----------------------------
+
+* [Baisc Graphics](https://github.com/endlesstravel/endlesstravel.github.io/blob/master/tutorial/04.basic-graphics.md)
+* [Load Image](https://github.com/endlesstravel/endlesstravel.github.io/blob/master/tutorial/04.load-image.md)
+* [Love.Graphics API](https://github.com/endlesstravel/endlesstravel.github.io/blob/master/module/Love.Graphics.md)
+* [Original love.graphics wiki](https://love2d.org/wiki/love.graphics)
+
+
+
+------------ old article -------------------
 # Graphics
 The primary responsibility for the Love.Graphics module is the drawing of lines, shapes, text, Images and other Drawable objects onto the screen. Its secondary responsibilities include loading external files (including Images and Fonts) into memory, creating specialized objects (such as ParticleSystems or Canvases) and managing screen geometry.
 
@@ -208,6 +218,3 @@ void DrawStencil()
 ```
 
 
-***
-
-**More information please reference [love.graphics wiki](https://love2d.org/wiki/love.graphics)**
